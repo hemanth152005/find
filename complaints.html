@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+{% block title %}Complaints | FixMyCampus{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">CAMPUS TRANSPARENCY</span>
+    <h1>Campus complaints</h1>
+    <p>Explore reported issues and stay updated on their progress.</p>
+  </div>
+
+  {% if session.get('role') == 'student' %}
+    <a class="btn primary" href="{{ url_for('new_complaint') }}">
+      + Report an issue
+    </a>
+  {% endif %}
+</section>
+
+<section class="section-block">
+  <form method="get" class="search-bar">
+    <input
+      type="text"
+      name="q"
+      value="{{ q }}"
+      placeholder="Search by title, description or location..."
+    >
+
+    <select name="category">
+      <option value="">All categories</option>
+      {% for c in categories %}
+        <option value="{{ c }}" {% if category == c %}selected{% endif %}>
+          {{ c }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <button class="btn primary" type="submit">Search</button>
+    <a class="btn secondary" href="{{ url_for('complaints') }}">Clear</a>
+  </form>
+</section>
+
+<section class="section-block recent-block">
+
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">ISSUE DIRECTORY</span>
+      <h2>Reported issues</h2>
+    </div>
+    <p>Review complaint details and current status.</p>
+  </div>
+
+  {% if complaints %}
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Issue</th>
+            <th>Reported by</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for item in complaints %}
+          <tr>
+            <td>
+              <strong>{{ item.title }}</strong>
+              <small class="subline">{{ item.created_at }}</small>
+            </td>
+
+            <td>{{ item.reporter }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.location }}</td>
+
+            <td>
+              <span class="status {{ item.status|lower|replace(' ', '-') }}">
+                {{ item.status }}
+              </span>
+            </td>
+
+            <td>
+              {% if session.get('role') == 'admin' or item.user_id == session.get('user_id') %}
+                <a class="table-link" href="{{ url_for('complaint_detail', complaint_id=item.id) }}">
+                  View details →
+                </a>
+              {% else %}
+                <span class="muted">Public</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  {% else %}
+
+    <div class="empty-state">
+      <div>⌕</div>
+      <h3>No matching complaints</h3>
+      <p>Try another search term or select a different category.</p>
+      <a class="btn secondary" href="{{ url_for('complaints') }}">View all complaints</a>
+    </div>
+
+  {% endif %}
+
+</section>
+
+{% endblock %}

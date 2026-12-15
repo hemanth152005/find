@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+{% block title %}Error {{ code }} | FixMyCampus{% endblock %}
+
+{% block content %}
+
+<section class="error-page">
+
+  <div class="error-card">
+
+    <div class="error-icon">!</div>
+
+    <span class="eyebrow">OOPS! SOMETHING WENT WRONG</span>
+
+    <h1>{{ code }}</h1>
+
+    <h2>We couldn't complete your request.</h2>
+
+    <p>{{ message }}</p>
+
+    <div class="hero-actions">
+      <a class="btn primary" href="{{ url_for('index') }}">
+        Return home →
+      </a>
+
+      <a class="btn secondary" href="{{ url_for('dashboard') }}">
+        Dashboard
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}

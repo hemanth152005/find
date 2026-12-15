@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+{% block title %}Report an Issue | FixMyCampus{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">CAMPUS ISSUE REPORTING</span>
+    <h1>Report a campus issue</h1>
+    <p>Tell us what's wrong. We'll help get it fixed.</p>
+  </div>
+
+  <a class="text-link" href="{{ url_for('dashboard') }}">
+    ← Back to dashboard
+  </a>
+</section>
+
+<div class="form-card wide-card">
+
+  <div class="form-intro">
+    <div class="art-icon">✎</div>
+    <h2>Issue details</h2>
+    <p class="muted">Please provide accurate information about the problem.</p>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" class="form-stack">
+
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+
+    <label>
+      Issue title
+      <input
+        type="text"
+        name="title"
+        required
+        maxlength="100"
+        placeholder="e.g. Fan not working in Room 204"
+      >
+    </label>
+
+    <div class="form-row">
+
+      <label>
+        Category
+        <select name="category" required>
+          <option value="">Choose a category</option>
+          {% for c in categories %}
+            <option value="{{ c }}">{{ c }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>
+        Campus location
+        <select name="location" required>
+          <option value="">Choose a location</option>
+          {% for l in locations %}
+            <option value="{{ l }}">{{ l }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+    </div>
+
+    <label>
+      Description
+      <textarea
+        name="description"
+        required
+        maxlength="1000"
+        rows="6"
+        placeholder="Explain the issue and mention exactly where it occurred..."
+      ></textarea>
+      <small class="field-help">Maximum 1,000 characters.</small>
+    </label>
+
+    <label>
+      Attach a photo (optional)
+      <input
+        type="file"
+        name="photo"
+        accept=".png,.jpg,.jpeg,.gif,.webp"
+      >
+      <small class="field-help">
+        Accepted formats: PNG, JPG, JPEG, GIF and WEBP. Maximum size: 5 MB.
+      </small>
+    </label>
+
+    <div class="form-actions">
+      <a class="btn secondary" href="{{ url_for('dashboard') }}">
+        Cancel
+      </a>
+
+      <button class="btn primary" type="submit">
+        Submit complaint →
+      </button>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

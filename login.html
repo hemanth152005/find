@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | FixMyCampus{% endblock %}
+
+{% block content %}
+
+<div class="auth-layout">
+
+    <div class="auth-aside">
+        <div class="auth-logo">F</div>
+        <span class="eyebrow">WELCOME BACK</span>
+
+        <h1>Your campus.<br>Your voice.<br>Your solution.</h1>
+
+        <p>
+            Report campus problems, track complaints
+            and help make your college a better place.
+        </p>
+
+        <div class="auth-features">
+            <div>✓ Easy issue reporting</div>
+            <div>✓ Real-time complaint tracking</div>
+            <div>✓ Better campus management</div>
+        </div>
+    </div>
+
+    <div class="form-card">
+
+        <span class="eyebrow">YOUR ACCOUNT</span>
+
+        <h2>Welcome back!</h2>
+        <p class="muted">Please enter your details to continue.</p>
+
+        <form method="post" class="form-stack">
+
+            <input type="hidden" name="_csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label>
+                Email address
+                <input type="email" name="email"
+                       required placeholder="you@college.edu">
+            </label>
+
+            <label>
+                Password
+                <input type="password" name="password"
+                       id="loginPassword" required
+                       placeholder="Enter your password">
+            </label>
+
+            <label class="show-password">
+                <input type="checkbox"
+                       onclick="document.getElementById('loginPassword').type = this.checked ? 'text' : 'password'">
+                Show password
+            </label>
+
+            <button class="btn primary full" type="submit">
+                Login to your account →
+            </button>
+
+        </form>
+
+        <p class="form-foot">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Create an account</a>
+        </p>
+
+        <div class="demo-hint">
+            <strong>Demo Admin Account</strong>
+            <p>Email: admin@fixmycampus.local</p>
+            <p>Password: Admin@123</p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

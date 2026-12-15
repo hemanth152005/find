@@ -1,0 +1,92 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register | FixMyCampus{% endblock %}
+
+{% block content %}
+
+<div class="auth-layout">
+
+    <div class="auth-aside">
+        <div class="auth-logo">F</div>
+        <span class="eyebrow">JOIN OUR CAMPUS COMMUNITY</span>
+
+        <h1>Make your campus a better place.</h1>
+
+        <p>
+            Join FixMyCampus to report problems,
+            follow updates and help improve campus facilities.
+        </p>
+
+        <div class="auth-features">
+            <div>✓ Report campus issues easily</div>
+            <div>✓ Track your complaints</div>
+            <div>✓ Stay updated on resolutions</div>
+        </div>
+    </div>
+
+    <div class="form-card">
+
+        <span class="eyebrow">CREATE ACCOUNT</span>
+
+        <h2>Get started!</h2>
+        <p class="muted">Create your student account below.</p>
+
+        <form method="post" class="form-stack">
+
+            <input type="hidden" name="_csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label>
+                Full name
+                <input type="text" name="name"
+                       required placeholder="Enter your full name">
+            </label>
+
+            <label>
+                Email address
+                <input type="email" name="email"
+                       required placeholder="you@college.edu">
+            </label>
+
+            <label>
+                Password
+                <input type="password" name="password"
+                       id="registerPassword"
+                       minlength="8" required
+                       placeholder="Minimum 8 characters">
+            </label>
+
+            <label>
+                Confirm password
+                <input type="password" name="confirm_password"
+                       required placeholder="Re-enter your password">
+            </label>
+
+            <label class="show-password">
+                <input type="checkbox"
+                       onclick="
+                       document.getElementById('registerPassword').type =
+                       this.checked ? 'text' : 'password';
+                       document.querySelector('[name=confirm_password]').type =
+                       this.checked ? 'text' : 'password';
+                       ">
+                Show passwords
+            </label>
+
+            <button class="btn primary full" type="submit">
+                Create Account →
+            </button>
+
+        </form>
+
+        <p class="form-foot">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Log in</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
