@@ -63,6 +63,6 @@ Use **Register** to create a student account. Public registration always creates
 ## Notes
 - The database file `fixmycampus.db` is created automatically on first run.
 - Uploaded photos are stored in `static/uploads`.
-- Allowed photo formats: PNG, JPG, JPEG, GIF and WEBP.
+- Allowed photo formats: PNG, JPG, JPEG and WEBP.
 - Maximum photo size: 5 MB.
 - Do not publish the demo credentials or use the development secret key on a public server.
