@@ -50,7 +50,7 @@ Change the demo password and `SECRET_KEY` before any real deployment. This demo 
 Use **Register** to create a student account. Public registration always creates a student account; it cannot create an administrator.
 
 ## Main features
-- Student registration and login
+- Student registration and login page
 - Password hashing
 - Student complaint submission with optional photo
 - Complaint categories and campus locations
